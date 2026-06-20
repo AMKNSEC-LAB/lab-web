@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 투자 리서치 | 호두 시큐리티 연구실</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crypto-research.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="research-page">
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.png" alt="호두 시큐리티 연구실" class="nav-logo-img">
+                <span>호두 시큐리티 연구실</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">메인으로</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="research-main">
+        <div class="container research-container">
+            <div class="research-header">
+                <span class="section-tag">AI Research Lab</span>
+                <h1 class="research-title">AI 투자 리서치 자동화</h1>
+                <p class="research-subtitle">
+                    인물·이벤트를 입력하면 AI가 웹을 검색해 핵심 논거, 반박 의견, 투자 전략까지 자동으로 종합 분석합니다.
+                </p>
+            </div>
+
+            <div class="research-input-card">
+                <div class="research-input-row">
+                    <textarea
+                        id="queryInput"
+                        class="research-textarea"
+                        placeholder="예) 허프만이 이더리움을 판 이유와 반박론을 종합해서 ETH 홀더 투자 전략을 분석해줘"
+                        rows="3"
+                    ></textarea>
+                    <button id="runBtn" class="btn btn-primary research-run-btn">
+                        <span id="runBtnText">리서치 시작</span>
+                    </button>
+                </div>
+                <div class="research-examples">
+                    <span class="examples-label">예시:</span>
+                    <button class="example-chip" data-query="David Hoffman이 이더리움을 전량 매도한 이유와 반박론을 종합하고, 이미 ETH를 보유한 투자자 관점의 전략을 분석해줘">이더리움 매도 분석</button>
+                    <button class="example-chip" data-query="비트코인 ETF 승인 이후 기관 투자자들의 매수/매도 전략 변화를 분석해줘">BTC ETF 전략</button>
+                    <button class="example-chip" data-query="솔라나가 이더리움보다 우위에 있다는 주장과 그 반박론을 정리해줘">SOL vs ETH</button>
+                </div>
+            </div>
+
+            <div class="research-pipeline" id="pipeline" hidden>
+                <div class="pipeline-step" data-phase="explore">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-label">탐색</span>
+                </div>
+                <div class="pipeline-step" data-phase="search">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-label">검색</span>
+                </div>
+                <div class="pipeline-step" data-phase="fetch">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-label">수집/검증</span>
+                </div>
+                <div class="pipeline-step" data-phase="synthesize">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-label">합성</span>
+                </div>
+                <div class="pipeline-step" data-phase="done">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-label">완료</span>
+                </div>
+            </div>
+            <p class="pipeline-status" id="pipelineStatus"></p>
+
+            <div class="research-sources" id="sourcesBox" hidden>
+                <h4>참고 소스 (<span id="sourceCount">0</span>)</h4>
+                <ul id="sourcesList" class="sources-list"></ul>
+            </div>
+
+            <article class="research-report" id="reportBox" hidden></article>
+
+            <div class="research-error" id="errorBox" hidden></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">서울여자대학교 정보보호학과 &middot; 호두 시큐리티 연구실</p>
+                <p class="footer-copy">&copy; 2026 호두 시큐리티 연구실. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/crypto-research.js"></script>
+</body>
+</html>
